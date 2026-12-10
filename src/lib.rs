@@ -27,6 +27,7 @@ use report::{Action, Finding, Installation, Regulation, Requirement};
 use report_safeguard::{Duty, Identified, Retained};
 
 /// The EHDS.
+#[derive(Clone, Copy, Debug)]
 pub struct Ehds;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[
@@ -99,7 +100,7 @@ impl Requirement for AccessLogged {
         "Annex II, point 3.2"
     }
 
-    fn probe(&self, installation: &dyn Installation) -> Finding {
+    fn probe<'a>(&'a self, installation: &'a dyn Installation) -> Finding<'a> {
         Finding::gap(
             "Every Xmip program audits what it does, a command with the identity that gave it \
              and the time, each record chained to the one before it (ADR-0062, ADR-0070). No \
