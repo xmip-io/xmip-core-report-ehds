@@ -22,6 +22,8 @@
 //! that needs it is a gap, closed today in the healthcare provider's
 //! systems of record.
 
+use std::time::Duration;
+
 use report::outside::{ClosedOutside, PATIENT_OUTSIDE};
 use report::{Action, Finding, Installation, Regulation, Requirement};
 use report_safeguard::{Duty, Identified, Retained};
@@ -65,6 +67,8 @@ const REQUIREMENTS: &[&dyn Requirement] = &[
     &Retained {
         name: "Access information kept",
         citation: "Article 9(2)",
+        // Three years, a leap day in them.
+        at_least: Some(Duration::from_hours(1096 * 24)),
         asks: "Article 9(2) asks the information on each access to a person's electronic \
                health data available for at least three years after the access.",
         keep: "Keep each node's audit for at least three years, on storage the healthcare \
